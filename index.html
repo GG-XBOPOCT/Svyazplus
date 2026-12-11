@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Связь+ — прототип интерфейса</title><link rel="stylesheet" href="styles.css">
+  <style>
+    :where(.task-list){margin:0;padding-left:19px;color:var(--muted);font-size:11px}:where(.task-list li){margin:4px 0}
+    :where(.test-controls){display:grid;grid-template-columns:1fr 2fr;gap:12px;align-items:end;margin:8px 0 16px}:where(.test-controls label){display:block;font-size:11px;font-weight:700;margin-bottom:6px}
+    
+    :where(.progress-wrap){margin-top:10px}:where(.progress-track){height:8px;border-radius:12px;background:#e6edf7;overflow:hidden}:where(.progress-bar){height:100%;width:0;background:linear-gradient(90deg,#246bfe,#27c2d5);transition:width .25s}:where(.progress-label){font-size:10px;color:var(--muted);margin-top:4px}
+    :where(.workspace-body label){display:block;font-size:11px;font-weight:700;margin:8px 0 5px}:where(.workspace-body textarea){max-width:100%}:where(.error-note){color:#b42318;font-size:11px}:where(.success-note){color:#16865d;font-size:11px}
+    @media(max-width:620px){:where(.test-controls){grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<header class="site-header wrap" id="top">
+  <a class="brand" href="#home" data-log="open_home"><span class="brand-mark">+</span><span><b>Связь+</b><small>Интернет, телевидение и мобильная связь</small></span></a>
+  <button class="btn ghost account-link" id="accountBtn">Личный кабинет</button>
+  <button class="btn header-cta" id="staffBtn">Сотрудникам</button>
+  <nav class="navbar" aria-label="Основная навигация"><ul>
+    <li><a href="#home" data-log="nav_home">Главная</a></li>
+    <li><a href="#services" data-log="nav_services">Услуги</a></li>
+    <li><a href="#tariffs" data-log="nav_tariffs">Тарифы</a></li>
+    <li><a href="#coverage" data-log="nav_coverage">Проверить адрес</a></li>
+    <li><a href="#support" data-log="nav_support">Поддержка</a></li>
+    <li><a href="#testing" data-log="nav_testing">Тестирование</a></li>
+  </ul></nav>
+</header>
+<main class="wrap page-grid" id="home">
+  <section class="hero panel" id="hero">
+    <div class="hero-copy"><span class="eyebrow">Связь для дома и семьи</span><h1>Подключите интернет, который подходит именно вам</h1><p>Выберите тариф, проверьте доступность подключения по адресу и отправьте заявку онлайн.</p><div class="actions"><a class="btn" href="#tariffs" data-log="hero_tariffs">Подобрать тариф →</a><a class="text-link" href="#coverage" data-log="hero_coverage">Проверить подключение</a></div><div class="trust"><span>✓ Подключение по адресу</span><span>✓ Понятные тарифы</span><span>✓ Поддержка абонентов</span></div></div>
+    <div class="hero-art"><div class="orbit"></div><div class="router"><span class="lights">● ● ●</span><b>Связь без пауз</b><small>Домашняя сеть</small></div><div class="speed">500 <small>Мбит/с</small></div><div class="chip">▣ ТВ и кино</div></div>
+  </section>
+  <section id="services" class="section"><div class="section-head"><div><span class="eyebrow">Каталог услуг</span><h2>Выберите нужное направление</h2></div><p>Основные услуги можно подключить отдельно или объединить в одном предложении.</p></div>
+    <div class="cards three">
+      <article class="card service"><span class="icon blue">⌂</span><h3>Домашний интернет</h3><p>Доступ в интернет для работы, учёбы и просмотра видео.</p><div class="card-foot"><b>от 450 ₽<small>/ месяц</small></b><a href="#tariffs" data-log="service_internet">Тарифы →</a></div></article>
+      <article class="card service"><span class="icon cyan">▣</span><h3>Телевидение</h3><p>Телевизионные каналы и тематические подборки для всей семьи.</p><div class="card-foot"><b>от 250 ₽<small>/ месяц</small></b><a href="#tariffs" data-log="service_tv">Тарифы →</a></div></article>
+      <article class="card service"><span class="icon violet">◉</span><h3>Мобильная связь</h3><p>Минуты, сообщения и мобильный интернет в одном тарифе.</p><div class="card-foot"><b>от 300 ₽<small>/ месяц</small></b><a href="#tariffs" data-log="service_mobile">Тарифы →</a></div></article>
+    </div>
+  </section>
+  <section id="tariffs" class="section"><div class="section-head"><div><span class="eyebrow">Подбор предложения</span><h2>Тарифы для дома</h2></div><p>Демонстрационные цены и характеристики прототипа.</p></div>
+    <div class="cards three">
+      <article class="card tariff"><span class="tag">100 Мбит/с</span><small>Для основных задач</small><h3>Дом 100</h3><p>Для общения, учёбы и просмотра видео.</p><h2>450 ₽ <small>/ месяц</small></h2><ul><li>Домашний интернет</li><li>Поддержка абонентов</li></ul><button class="btn outline choose" data-tariff="Дом 100">Выбрать тариф</button></article>
+      <article class="card tariff featured"><span class="popular">Популярный выбор</span><span class="tag">300 Мбит/с</span><small>Для всей семьи</small><h3>Дом 300</h3><p>Для нескольких устройств, работы и развлечений.</p><h2>650 ₽ <small>/ месяц</small></h2><ul><li>Домашний интернет</li><li>Поддержка абонентов</li><li>Возможность добавить ТВ</li></ul><button class="btn choose" data-tariff="Дом 300">Выбрать тариф</button></article>
+      <article class="card tariff"><span class="tag">500 Мбит/с</span><small>Для высокой нагрузки</small><h3>Дом 500</h3><p>Для требовательных задач и большого числа устройств.</p><h2>850 ₽ <small>/ месяц</small></h2><ul><li>Домашний интернет</li><li>Поддержка абонентов</li><li>Возможность добавить ТВ</li></ul><button class="btn outline choose" data-tariff="Дом 500">Выбрать тариф</button></article>
+    </div><p id="tariffSelection" class="fineprint" aria-live="polite"></p><p class="fineprint"></p>
+  </section>
+  <section class="coverage" id="coverage"><div><span class="eyebrow light-text">Следующий шаг</span><h2>Проверьте подключение по вашему адресу</h2><p>Укажите город, улицу и номер дома. Результат проверки формируется по демонстрационному правилу.</p></div><form id="coverageForm"><label for="address">Адрес подключения</label><div class="inline-form"><input id="address" required minlength="5" placeholder="Например, Уфа, ул. Ленина, 10"><button class="btn light" type="submit">Проверить адрес</button></div><p id="coverageResult" class="form-result" aria-live="polite"></p></form></section>
+  <section class="quick-info"><div><b>Единое окно</b><small>Услуги и заявки на одной странице</small></div><div><b>Проверка адреса</b><small>Перед отправкой заявки</small></div><div><b>Личный кабинет</b><small>Информация для абонентов</small></div></section>
+  <section class="section support-section" id="support"><div class="section-head"><div><span class="eyebrow">Поддержка</span><h2>Нужна помощь?</h2></div><p>Абонент может отправить обращение из личного кабинета.</p></div><button class="btn outline" id="supportBtn">Открыть форму обращения</button></section>
+  <section class="testing card" id="testing"><div class="section-head"><div><span class="eyebrow">Проверка прототипа</span><h2>Тестовые сценарии</h2></div><p>Перед каждым сеансом укажите обезличенный код участника. Выполняемые шаги и результаты сохраняются в журнале.</p></div>
+    <div class="test-controls"><div><label for="participantId">Код участника</label><input id="participantId" value="P01" maxlength="20" placeholder="P01"></div><div><label for="participantExperience">Опыт работы с подобными сайтами</label><select id="participantExperience"><option value="beginner">Начальный</option><option value="intermediate" selected>Средний</option><option value="advanced">Высокий</option></select></div></div>
+    <div class="cards four">
+      <article class="test-card"><b class="num">01</b><h3>Гость</h3><p>Выбрать тариф «Дом 300», ввести адрес, проверить подключение и отправить заявку.</p><ol class="task-list"><li>Выбрать тариф</li><li>Ввести адрес и проверить его</li><li>Открыть форму заявки</li><li>Заполнить данные и отправить</li></ol><button class="btn outline start-test" data-scenario="guest">Начать сценарий</button></article>
+      <article class="test-card"><b class="num">02</b><h3>Абонент</h3><p>Войти в кабинет, просмотреть начисления и отправить обращение.</p><ol class="task-list"><li>Открыть и войти в кабинет</li><li>Просмотреть начисления</li><li>Открыть поддержку</li><li>Отправить обращение</li></ol><button class="btn outline start-test" data-scenario="subscriber">Начать сценарий</button></article>
+      <article class="test-card"><b class="num">03</b><h3>Технический консультант</h3><p>Открыть рабочую панель, найти заявку № 1042 и изменить её статус.</p><ol class="task-list"><li>Открыть панель сотрудников</li><li>Войти как консультант</li><li>Найти заявку № 1042</li><li>Открыть и изменить статус</li></ol><button class="btn outline start-test" data-scenario="consultant">Начать сценарий</button></article>
+      <article class="test-card"><b class="num">04</b><h3>Контент-менеджер</h3><p>Открыть редактор услуги, изменить описание и сохранить его.</p><ol class="task-list"><li>Открыть панель сотрудников</li><li>Войти как контент-менеджер</li><li>Открыть редактор услуги</li><li>Изменить описание и сохранить</li></ol><button class="btn outline start-test" data-scenario="content">Начать сценарий</button></article>
+    </div>
+    <div class="test-status"><div><b id="testStatus">Режим тестирования не активен</b><small id="testHint">Запись событий начинается после нажатия «Начать сценарий».</small><div class="progress-wrap"><div class="progress-track"><div class="progress-bar" id="progressBar"></div></div><div class="progress-label" id="progressLabel">Выполнено шагов: 0</div></div></div><div class="actions"><button class="btn outline" id="finishTest" disabled>Завершить сценарий</button><button class="btn outline" id="exportCsv">Выгрузить CSV</button><button class="btn dark" id="exportLog">Выгрузить JSONL</button><button class="btn outline" id="clearLog">Очистить журнал</button><a class="btn outline" href="analysis.html">Анализ журнала →</a></div></div>
+  </section>
+  <section id="workspace" class="section workspace hidden"><div class="section-head"><div><span class="eyebrow">Рабочая область</span><h2 id="workspaceTitle">Панель пользователя</h2></div><button class="btn outline" id="closeWorkspace">Закрыть панель</button></div><div id="workspaceBody" class="workspace-body"></div></section>
+
+  <section id="uiMetricsPanel" class="ui-metrics-panel" aria-labelledby="uiMetricsTitle">
+    <h2 id="uiMetricsTitle">Измерения UI-метрик (ЛР7)</h2>
+    <p>Сбор продолжается, пока открыта страница. Выполните обычные действия для оценки отклика. Для scroll jank используйте отдельный тест. Искусственную длинную задачу не запускайте во время основного замера.</p>
+    <button id="scrollTest" class="btn outline">Запустить программную прокрутку</button>
+    <h3>Проверка жестов на элементах прототипа</h3>
+    <p id="gesturePrompt">Перейдите к карточкам тарифов выше. Начните со свайпа влево, затем чередуйте направления вправо и влево. Выполните не менее 10 горизонтальных свайпов. Свайп переключает выбранную карточку тарифа.</p>
+    <p id="gestureResult" aria-live="polite">Сенсорных попыток: 0; правильно распознано: 0</p>
+    <h3>Ручной аудит DevTools</h3>
+    <p>После проверки Coverage и Rendering внесите фактические значения. Пока поля пустые, эти метрики считаются неизмеренными.</p>
+    <div class="test-controls">
+      <div><label for="cssTotalBytes">CSS всего, байт (Coverage)</label><input id="cssTotalBytes" type="number" min="1" placeholder="Например, 12000"></div>
+      <div><label for="cssUnusedBytes">CSS не используется, байт (Coverage)</label><input id="cssUnusedBytes" type="number" min="0" placeholder="Например, 1800"></div>
+      <div><label for="repaintCount">Количество repaint по Performance</label><input id="repaintCount" type="number" min="0" placeholder="Введите измеренное число"></div>
+      <div><label for="reflowCount">Количество reflow по Performance</label><input id="reflowCount" type="number" min="0" placeholder="Введите измеренное число"></div>
+    </div>
+    <label for="renderingNotes">Наблюдения в Rendering / Performance</label>
+    <textarea id="renderingNotes" rows="3" placeholder="Укажите, какие элементы перерисовывались и при каких действиях."></textarea>
+    <p class="fineprint">Доля неиспользуемого CSS рассчитывается автоматически: неиспользуемые байты / общий размер CSS × 100%. Эти поля не заменяют скриншоты DevTools.</p>
+    <pre id="metricsPreview" class="metrics-preview">Данные измерений появятся здесь.</pre>
+    <button id="metricsJson" class="btn">Экспорт JSON</button>
+    <button id="metricsCsv" class="btn outline">Экспорт CSV</button>
+    <button id="longTaskTest" class="btn outline">Искусственная длинная задача (~300 мс)</button>
+    <p id="longTaskResult" aria-live="polite"></p>
+  </section>
+
+</main>
+<footer class="footer"><div class="wrap footer-inner"><div class="brand"><span class="brand-mark">+</span><span><b>Связь+</b><small>Услуги связи для дома и семьи</small></span></div><div><b>Поддержка абонентов</b><strong>8 800 000-00-00</strong><small>Ежедневно, 08:00–22:00</small></div><div><small>© 2026 Связь+ · Демонстрационный прототип</small><small><a href="analysis.html">Панель анализа журнала</a></small></div></div></footer>
+<div class="grid-overlay" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+<div class="h-grid-overlay" aria-hidden="true"></div>
+<button class="grid-toggle" type="button" id="gridToggle" aria-pressed="false">Показать сетку</button>
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-box"><button class="modal-close" id="modalClose" aria-label="Закрыть">×</button><h2 id="modalTitle">Оформление заявки</h2><div id="modalBody"></div></div></div>
+<script src="app.js"></script><script src="metrics.js"></script>
+<script>
+(() => {
+  const button = document.getElementById('gridToggle');
+  if (!button) return;
+  button.addEventListener('click', () => {
+    const visible = document.body.classList.toggle('show-grid');
+    button.textContent = visible ? 'Скрыть сетку' : 'Показать сетку';
+    button.setAttribute('aria-pressed', String(visible));
+  });
+})();
+</script>
+</body></html>
